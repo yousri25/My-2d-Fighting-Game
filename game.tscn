@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://3t7dlvl1y6cf"]
+
+[ext_resource type="Script" uid="uid://bauhs7mlwsqo8" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="AudioStream" uid="uid://d3jy37srg17q1" path="res://assets/Mob Smash - Super Smash Bros. Ultimate OST [Ui3ibzZ2LLo].mp3" id="2_yqjtg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
+size = Vector2(1912, 385)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(147, 1517)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(136, 1539)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_uwrxv")
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="Player1" type="Node2D" parent="."]
+position = Vector2(100, 320)
+
+[node name="Player2" type="Node2D" parent="."]
+position = Vector2(1000, 320)
+
+[node name="colliders" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="colliders"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="colliders/Ground"]
+position = Vector2(961, 872.5)
+shape = SubResource("RectangleShape2D_uwrxv")
+
+[node name="Walls" type="StaticBody2D" parent="colliders"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="colliders/Walls"]
+position = Vector2(-74, 317)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="colliders/Walls"]
+position = Vector2(1988, 308)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_yqjtg")
+volume_db = 3.0
+autoplay = true
+parameters/looping = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = 749.0
+offset_top = 3.0
+offset_right = 1182.0
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 48
+text = "Press ESC to Pause"
+horizontal_alignment = 1

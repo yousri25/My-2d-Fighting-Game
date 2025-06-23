@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfn47b0r87fht"]
+
+[ext_resource type="Script" uid="uid://b4igmxrjwhsm4" path="res://scripts/pause_menu.gd" id="1_myx47"]
+[ext_resource type="PackedScene" uid="uid://b2bsea30ksi0g" path="res://scenes/pausemenu.tscn" id="1_n87rw"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_myx47")
+
+[node name="pausemenu" parent="." instance=ExtResource("1_n87rw")]
+
+[node name="Restart" parent="pausemenu" index="3"]
+offset_top = 400.0
+offset_bottom = 500.0
+
+[node name="Mainmenu" parent="pausemenu" index="4"]
+offset_top = 600.0
+offset_bottom = 700.0
+
+[connection signal="pressed" from="pausemenu/Resume" to="." method="_on_Resume_pressed"]
+[connection signal="pressed" from="pausemenu/Restart" to="." method="_on_Restart_pressed"]
+[connection signal="pressed" from="pausemenu/Mainmenu" to="." method="_on_MainMenu_pressed"]
+
+[editable path="pausemenu"]

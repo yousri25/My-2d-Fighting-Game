@@ -1,0 +1,95 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2bsea30ksi0g"]
+
+[sub_resource type="SystemFont" id="SystemFont_sm73f"]
+font_names = PackedStringArray("Comic Sans MS")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_3otxd"]
+font_names = PackedStringArray("Monospace")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r33we"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="pausemenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 1923.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_sm73f")
+theme_override_font_sizes/font_size = 60
+text = "Pause Menu"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="."]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 0
+offset_top = 200.0
+offset_right = 388.0
+offset_bottom = 293.0
+theme_override_fonts/font = SubResource("SystemFont_3otxd")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_r33we")
+text = "Resume"
+alignment = 0
+text_overrun_behavior = 1
+
+[node name="Restart" type="Button" parent="."]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 0
+offset_top = 350.0
+offset_right = 388.0
+offset_bottom = 450.0
+theme_override_fonts/font = SubResource("SystemFont_3otxd")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_r33we")
+text = "Restart"
+alignment = 0
+text_overrun_behavior = 1
+
+[node name="Mainmenu" type="Button" parent="."]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 0
+offset_top = 500.0
+offset_right = 388.0
+offset_bottom = 600.0
+theme_override_fonts/font = SubResource("SystemFont_3otxd")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_r33we")
+text = "Main Menu"
+alignment = 0
+text_overrun_behavior = 1

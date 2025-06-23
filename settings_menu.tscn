@@ -1,0 +1,105 @@
+[gd_scene load_steps=5 format=3 uid="uid://wq1j0bws2qb8"]
+
+[ext_resource type="Script" uid="uid://ds7q8ec4lndy7" path="res://scripts/settings_menu.gd" id="1_05p07"]
+
+[sub_resource type="SystemFont" id="SystemFont_owc20"]
+font_names = PackedStringArray("Comic Sans MS")
+font_italic = true
+
+[sub_resource type="SystemFont" id="SystemFont_05p07"]
+font_names = PackedStringArray("Monospace")
+font_italic = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr101"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="settings_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05p07")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_owc20")
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(150, 25)
+layout_mode = 1
+offset_right = 150.0
+offset_bottom = 59.0
+size_flags_horizontal = 4
+theme_override_fonts/font = SubResource("SystemFont_05p07")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_cr101")
+text = "Back
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_owc20")
+theme_override_font_sizes/font_size = 30
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="VBoxContainer"]
+layout_mode = 2
+value = 50.0
+
+[node name="P1InputContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(200, 190)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="P2InputContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(200, 210)
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

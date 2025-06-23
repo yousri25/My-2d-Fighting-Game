@@ -1,0 +1,152 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmfd5bgu0xvy1"]
+
+[ext_resource type="Script" uid="uid://ddacejqyf763b" path="res://scripts/results_screen.gd" id="1_fqf1x"]
+
+[sub_resource type="SystemFont" id="SystemFont_ennem"]
+font_names = PackedStringArray("Comic Sans MS")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_fqf1x"]
+font_names = PackedStringArray("Comic Sans MS")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_j5vbe"]
+font_names = PackedStringArray("Monospace")
+font_italic = true
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d57yd"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="ResultsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fqf1x")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_ennem")
+theme_override_font_sizes/font_size = 48
+text = "Match Results"
+horizontal_alignment = 1
+
+[node name="DurationLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 337.0
+offset_right = 225.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_fqf1x")
+theme_override_font_sizes/font_size = 30
+text = "Important :"
+
+[node name="LoserLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 228.0
+offset_right = 229.0
+offset_bottom = 271.0
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_fqf1x")
+theme_override_font_sizes/font_size = 30
+text = "Loser :"
+
+[node name="WinnerLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 137.0
+offset_right = 250.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.568627, 0.588235, 0, 0.529412)
+theme_override_colors/font_shadow_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_fqf1x")
+theme_override_font_sizes/font_size = 30
+text = "Winner :"
+
+[node name="RestartButton" type="Button" parent="."]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 0
+offset_left = 466.0
+offset_top = 451.0
+offset_right = 666.0
+offset_bottom = 510.0
+theme_override_fonts/font = SubResource("SystemFont_j5vbe")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_d57yd")
+text = "Restart ?"
+
+[node name="winer" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 137.0
+offset_right = 500.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 30
+text = "Youssri"
+horizontal_alignment = 1
+
+[node name="info" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="winer2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 234.0
+offset_right = 498.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 30
+text = "Other Player"
+horizontal_alignment = 1
+
+[node name="winer3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 345.0
+offset_right = 1052.0
+offset_bottom = 387.0
+theme_override_font_sizes/font_size = 25
+text = "Other Player needs to buy mlawi double patte for the winner"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_pressed"]
